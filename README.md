@@ -4,9 +4,11 @@
 
 ## זרימת הנתונים
 
-Coinbase API → קבצי JSON → Bronze → Silver → Gold → דשבורד
-                                                ↘ חיזוי (Ridge, MLflow) ↗
-
+```
+Coinbase API -> JSON files -> Bronze -> Silver -> Gold -> Dashboard (BTC Live)
+                                          |
+                                          +-> Prediction (Ridge, MLflow) -> predictions -> Dashboard
+```
 | שכבה | טבלה | מה קורה בה |
 |---|---|---|
 | קליטה | `workspace.btc.raw` (Volume) | קובץ JSON לכל מדידה, כל 5 שניות |
@@ -31,7 +33,7 @@ Coinbase API → קבצי JSON → Bronze → Silver → Gold → דשבורד
 3. ליצור Job עם Trigger מסוג Continuous שמריץ את `btc_pipeline_run`.
 4. ליצור דשבורד מ-`gold_prices_1min` ו-`predictions`.
 
-## הערות וידועות
+## הערות ומגבלות ידועות
 
 - "זמן אמת" כאן הוא Micro-batch של כדקה וחצי: ב-Serverless נתמך רק `Trigger.AvailableNow()`.
 - המודל (Ridge) לא מנצח את הניחוש הפשוט "המחיר לא ישתנה". זו תוצאה כנה, והיא נשמרת ב-MLflow.
